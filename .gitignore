@@ -1,0 +1,16 @@
+# Build products
+build/
+build-*/
+cmake-build-*/
+*.elf
+*.hex
+*.bin
+*.map
+*.o
+*.a
+
+# Local IDE and machine state
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
