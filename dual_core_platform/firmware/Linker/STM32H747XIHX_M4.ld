@@ -1,0 +1,26 @@
+ENTRY(Reset_Handler)
+MEMORY
+{
+  FLASH (rx)  : ORIGIN = 0x08100000, LENGTH = 0x00100000
+  RAM   (xrw) : ORIGIN = 0x24078000, LENGTH = 0x00008000
+  SRAM4 (xrw) : ORIGIN = 0x38000000, LENGTH = 0x00010000
+}
+_estack = ORIGIN(RAM) + LENGTH(RAM);
+_Min_Stack_Size = 0x1000;
+SECTIONS
+{
+  .isr_vector ORIGIN(FLASH) : ALIGN(512) { KEEP(*(.isr_vector)) } > FLASH
+  .text : { . = ALIGN(4); *(.text*) *(.rodata*) . = ALIGN(4); } > FLASH
+  .ARM.extab : { *(.ARM.extab* .gnu.linkonce.armextab.*) } > FLASH
+  .ARM.exidx : { __exidx_start = .; *(.ARM.exidx*) __exidx_end = .; } > FLASH
+  _etext = ALIGN(LOADADDR(.ARM.exidx) + SIZEOF(.ARM.exidx), 4);
+  _sidata = LOADADDR(.data);
+  .data : AT(_etext) { . = ALIGN(4); _sdata = .; *(.data*) . = ALIGN(4); _edata = .; } > RAM
+  .bss (NOLOAD) : { . = ALIGN(8); _sbss = .; *(.bss*) *(COMMON) . = ALIGN(8); _ebss = .; } > RAM
+  . = ALIGN(8);
+  _end = .;
+  ASSERT(_end + _Min_Stack_Size <= _estack, "M4 RAM overflow")
+  ASSERT(SIZEOF(.isr_vector) >= 64, "M4 vector table is missing")
+  .shared_sram4 (NOLOAD) : ALIGN(32) { KEEP(*(.shared_sram4)) . = ALIGN(32); } > SRAM4
+  ASSERT(SIZEOF(.shared_sram4) <= LENGTH(SRAM4), "M4 SRAM4 overflow")
+}
