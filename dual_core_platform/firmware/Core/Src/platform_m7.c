@@ -9,7 +9,7 @@
 static void led_write(uint32_t pin, uint8_t on)
 {
     const uint32_t mask = 1UL << pin;
-    GPIOK->BSRR = (on != 0U) ? (mask << 16U) : mask; /* active-low LEDs */
+    GPIOK->BSRR = (on != 0U) ? (mask << 16U) : mask;  
 }
 
 static void led_init(uint32_t pin)

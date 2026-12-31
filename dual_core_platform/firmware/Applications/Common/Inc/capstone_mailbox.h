@@ -24,12 +24,6 @@ typedef enum {
     CAPSTONE_MAILBOX_ERROR_NOT_READY = -5
 } CapstoneMailboxStatus;
 
-/*
- * One producer and one consumer per queue. The producer owns head and the
- * consumer owns tail. Slot storage is 32-byte aligned and padded. Place both
- * queues in shared SRAM4 configured non-cacheable on both cores (or provide
- * equivalent cache maintenance) before using this across the M7/M4 boundary.
- */
 typedef struct {
     _Alignas(32) _Atomic uint32_t head;
     _Atomic uint32_t tail;
@@ -44,22 +38,15 @@ typedef struct {
     CapstoneSpscQueue m4_to_m7;
 } CapstoneSharedMailbox;
 
-/* Call exactly once from the owning/primary core before releasing its peer. */
 void capstone_mailbox_init(CapstoneSharedMailbox *mailbox);
 uint8_t capstone_mailbox_is_ready(const CapstoneSharedMailbox *mailbox);
 
-/* Nonblocking single-producer/single-consumer framed message operations. */
 CapstoneMailboxStatus capstone_mailbox_send(CapstoneSpscQueue *queue,
                                             uint8_t message_type,
                                             uint32_t sequence,
                                             const uint8_t *payload,
                                             uint16_t payload_length);
 
-/*
- * Receive copies data out before releasing the slot. If payload_capacity is
- * too small, the message remains queued and *payload_length reports the need.
- * A malformed frame is consumed and reported so it cannot block the queue.
- */
 CapstoneMailboxStatus capstone_mailbox_receive(CapstoneSpscQueue *queue,
                                                uint8_t *message_type,
                                                uint32_t *sequence,

@@ -28,7 +28,7 @@ typedef struct {
     uint16_t payload_length;
 } CapstoneWireView;
 
-/* Explicit byte encoding; payload and output storage must not overlap. */
+ 
 CapstoneWireStatus capstone_wire_encode(uint8_t message_type,
                                         uint32_t sequence,
                                         const uint8_t *payload,
@@ -37,7 +37,7 @@ CapstoneWireStatus capstone_wire_encode(uint8_t message_type,
                                         size_t output_capacity,
                                         size_t *written_length);
 
-/* View payload points into the caller-owned input frame. */
+ 
 CapstoneWireStatus capstone_wire_decode(const uint8_t *frame,
                                         size_t frame_length,
                                         CapstoneWireView *view);

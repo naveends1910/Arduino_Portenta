@@ -10,7 +10,7 @@ void PlatformM4_Init(void)
     GPIOK->MODER = (GPIOK->MODER & ~(3UL << (LED_RED_PIN * 2U))) |
                    (1UL << (LED_RED_PIN * 2U));
     GPIOK->OTYPER &= ~(1UL << LED_RED_PIN);
-    GPIOK->BSRR = 1UL << LED_RED_PIN; /* active-low off */
+    GPIOK->BSRR = 1UL << LED_RED_PIN;  
 }
 
 void PlatformM4_ToggleRed(void)

@@ -1,6 +1,10 @@
 # Build products
 build/
 build-*/
+tests/
+tests-*/
+.vscode/
+.vscode-*/
 cmake-build-*/
 *.elf
 *.hex
@@ -8,6 +12,8 @@ cmake-build-*/
 *.map
 *.o
 *.a
+__pycache__/
+*.py[cod]
 
 # Local IDE and machine state
 .vscode/
