@@ -1,0 +1,35 @@
+{
+  "project": "02_simple_eth",
+  "timestamp": "2027-01-01T21:08:43Z",
+  "target_ip": "192.168.1.100",
+  "udp_port": 5005,
+  "results": [
+    {
+      "test": "eth.route_interlock",
+      "status": "PASS",
+      "measured": "route dev=enx10828636529b",
+      "limit": "route dev=enx10828636529b"
+    },
+    {
+      "test": "eth.carrier",
+      "status": "PASS",
+      "measured": "1",
+      "limit": "1 (link up)"
+    },
+    {
+      "test": "eth.icmp_ping",
+      "status": "PASS",
+      "measured": "rtt min/avg/max/mdev = 1.471/1.808/2.834/0.517 ms",
+      "limit": "5/5 replies"
+    },
+    {
+      "test": "eth.udp_echo",
+      "status": "PASS",
+      "measured": "reply from 192.168.1.100:5005, 31 bytes, payload_match=True",
+      "limit": "exact payload echo from 192.168.1.100:5005"
+    }
+  ],
+  "passed": 4,
+  "failed": 0,
+  "skipped": 0
+}
