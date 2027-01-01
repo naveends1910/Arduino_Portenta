@@ -55,25 +55,10 @@ The check verifies that the route to `192.168.1.100` uses that adapter, checks
 carrier, and sends five pings only when both checks pass. It never changes the
 host network configuration.
 
-## Latest board result — 2027-01-01
-
-Project 02 was aligned with the verified reference startup/service order. The
-startup file no longer contains stale camera/profiler vector references, and
-the CMake link float ABI now matches the hard-float compile ABI. Both images
-clean-build and were transferred over DFU (M4 2,488 bytes, M7 92,940 bytes).
+## Board result — 2027-01-01
 
 After reboot, USB CDC enumerated and `status` reported 400/200 MHz clocks,
 `eth_started=1`, `start_result=0`, `ready=1`, `udp_echo=1`, PHY ID `0x0007C131`,
-100 Mb/s full duplex, and `192.168.1.100`. The HIL suite passed all four
+100 Mb/s full duplex, and `192.168.1.100`. It passed all four
 checks: route interlock, carrier, five ICMP replies, and exact UDP echo. The
 report is [`board_hil_2027-01-01_refalign.json`](board_hil_2027-01-01_refalign.json).
-
-## Earlier board result — 2026-12-29
-
-The standalone firmware clean-built and both M4/M7 images transferred in DFU.
-On the latest board run the host route interlock passed, but the Ethernet
-adapter reported carrier `0`; ping and UDP echo were skipped. The USB CDC
-device also did not enumerate, so the new `status` console could not be read.
-This means UDP echo is implemented and builds, but is not yet board-verified.
-See [`board_hil_2026-12-29.json`](board_hil_2026-12-29.json) and the root
-[`BOARD_TEST_RESULTS.md`](../BOARD_TEST_RESULTS.md).
